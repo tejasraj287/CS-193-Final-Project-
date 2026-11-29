@@ -16,10 +16,26 @@ void saveInventory(ArrayList<FoodItem> inventory) {
     }
 }
 
+void loadInventory(ArrayList<FoodItem> inventory) {
+    try (BufferedReader br = new BufferedReader(new FileReader("inventory.csv"))) {
+        String line;
+        while ((line = br.readLine()) != null) {
+            String[] parts = line.split(",");
+            String name = parts[0];
+            LocalDate expiryDate = LocalDate.parse(parts[1]);
+            int quantity = Integer.parseInt(parts[2]);
+            FoodItem item = new FoodItem(name, expiryDate, quantity);
+            inventory.add(item);
+        }
+    } catch (IOException e) {
+        IO.println("Error loading inventory: " + e.getMessage());
+    }
+}
+
 void main() {
     String choice = "";
     var inventory = new ArrayList<FoodItem>();
-
+    loadInventory(inventory);
 
     while (!choice.equals("6")) {
         IO.println("My Fridge Tracker");
