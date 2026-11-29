@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.time.temporal.ChronoUnit;
+import java.time.format.DateTimeParseException;
 
 void saveInventory(ArrayList<FoodItem> inventory) {
     try (PrintWriter pw = new PrintWriter("inventory.csv")) {
@@ -50,13 +51,29 @@ void main() {
 
         switch (choice) {
             case "1" -> {
-                String name = IO.readln("Enter the name of food item: ");
-                LocalDate expiryDate = LocalDate.parse(IO.readln("Enter the expiry date (YYYY-MM-DD): "));
-                int quantity = Integer.parseInt(IO.readln("Enter the quantity: "));
-                FoodItem foodItem = new FoodItem(name, expiryDate, quantity);
-                inventory.add(foodItem);
-                saveInventory(inventory);
-                IO.println(name + " added to inventory.");
+                String name = IO.readln("Enter the name of food item: ").trim();
+                
+                if (name.equals("")) {
+                    IO.println("Food name can't be empty.");
+                } else {
+                    try {
+                        LocalDate expiryDate = LocalDate.parse(IO.readln("Enter the expiry date (YYYY-MM-DD): "));
+                        int quantity = Integer.parseInt(IO.readln("Enter the quantity: "));
+
+                        if (quantity <= 0) {
+                            IO.println("Quantity must be greater than 0.");
+                        } else {
+                            FoodItem foodItem = new FoodItem(name, expiryDate, quantity);
+                            inventory.add(foodItem);
+                            saveInventory(inventory);
+                            IO.println(name + " added to inventory.");
+                        }
+                    } catch (DateTimeParseException e) {
+                        IO.println("Please enter valid date (YYYY-MM-DD).");
+                    } catch (NumberFormatException e) {
+                        IO.println("Quantity must be a valid number.");
+                    }
+                }
             }
             case "2" -> {
                 if (inventory.isEmpty()) {
@@ -82,14 +99,29 @@ void main() {
 
                         if (index >= 0 && index < inventory.size()) {
                             FoodItem newItem = inventory.get(index);
-                            String newName = IO.readln("Enter new name: ");
-                            LocalDate newExpiry = LocalDate.parse(IO.readln("Enter new expiry date: "));
-                            int newQuantity = Integer.parseInt(IO.readln("Enter new quantity: "));
-                            newItem.setName(newName);
-                            newItem.setExpiryDate(newExpiry);
-                            newItem.setQuantity(newQuantity);
-                            saveInventory(inventory);
-                            IO.println("Food item was updated.");
+                            String newName = IO.readln("Enter new name: ").trim();
+
+                            if (newName.equals("")) {
+                                IO.println("Food name can't be empty.");
+                            } else {
+                                try {
+                                    LocalDate newExpiry = LocalDate.parse(IO.readln("Enter new expiry date: "));
+                                    int newQuantity = Integer.parseInt(IO.readln("Enter new quantity: "));
+                                    if (newQuantity <= 0) {
+                                        IO.println("Quantity must be greater than 0.");
+                                    } else {
+                                        newItem.setName(newName);
+                                        newItem.setExpiryDate(newExpiry);
+                                        newItem.setQuantity(newQuantity);
+                                        saveInventory(inventory);
+                                        IO.println("Food item was updated.");
+                                    }
+                                } catch (DateTimeParseException e) {
+                                    IO.println("Please enter valid date (YYYY-MM-DD).");
+                                } catch (NumberFormatException e) {
+                                    IO.println("Please enter a valid number for quantity.");
+                                }
+                            }
                         } else {
                             IO.println("Invalid item number.");
                         }
