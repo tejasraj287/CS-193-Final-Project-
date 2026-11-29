@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.time.temporal.ChronoUnit;
 
 void main() {
     String choice = "";
@@ -89,7 +90,21 @@ void main() {
                 }
             }
             case "5" -> {
-                IO.println("Checking expiry");
+                if (inventory.isEmpty()) {
+                    IO.println("Inventory is empty.");
+                } else {
+                    LocalDate today = LocalDate.now();
+                    for (FoodItem item : inventory) {
+                        int days = (int) ChronoUnit.DAYS.between(today, item.getExpiryDate());
+                        if (days < 0) {
+                            IO.println(item.getName() + " - Expired (" + Math.abs(days) + " days ago)");
+                        } else if (days <= 3) {
+                            IO.println(item.getName() + " - Expiring soon (" + days + " days left)");
+                        } else {
+                            IO.println(item.getName() + " - Fresh (" + days + " days left)");
+                        }
+                    }
+                }
             }
             case "6" -> {
                 IO.println("Exiting program");
