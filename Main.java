@@ -1,6 +1,20 @@
+import java.io.PrintWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.time.temporal.ChronoUnit;
+
+void saveInventory(ArrayList<FoodItem> inventory) {
+    try (PrintWriter pw = new PrintWriter("inventory.csv")) {
+        for (FoodItem item : inventory) {
+            pw.println(item.getName() + "," + item.getExpiryDate() + "," + item.getQuantity());
+        }
+    } catch (IOException e) {
+        IO.println("Error saving inventory: " + e.getMessage());
+    }
+}
 
 void main() {
     String choice = "";
@@ -25,6 +39,7 @@ void main() {
                 int quantity = Integer.parseInt(IO.readln("Enter the quantity: "));
                 FoodItem foodItem = new FoodItem(name, expiryDate, quantity);
                 inventory.add(foodItem);
+                saveInventory(inventory);
                 IO.println(name + " added to inventory.");
             }
             case "2" -> {
@@ -57,6 +72,7 @@ void main() {
                             newItem.setName(newName);
                             newItem.setExpiryDate(newExpiry);
                             newItem.setQuantity(newQuantity);
+                            saveInventory(inventory);
                             IO.println("Food item was updated.");
                         } else {
                             IO.println("Invalid item number.");
@@ -80,6 +96,7 @@ void main() {
 
                         if (index >= 0 && index < inventory.size()) {
                             inventory.remove(index);
+                            saveInventory(inventory);
                             IO.println("Food item was removed.");
                         } else {
                             IO.println("Invalid item number.");
