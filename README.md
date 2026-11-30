@@ -4,13 +4,13 @@ This program keeps track of the food in your fridge and its expiration dates to 
 
 ## The Problem
 
-Everyone has a fridge at home, but people often forget what food they have and when its going to expire. This results in food wasted and money lost. Keeping track of your groceries can be tedious since different items have many different expiration dates. 
+Everyone has a fridge at home, but people often forget what food they have and when it's going to expire. This results in food wasted and money lost. Keeping track of your groceries can be tedious since different items have many different expiration dates. 
 
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** any external dependencies
-- **External tools:** IO.readln(), ArrayList, FileReader and FileWriter
+- **Libraries:** ArrayList, LocalDate, ChronoUnit, PrintWriter, BufferedReader, FileReader, IOException
+- **Data Storage:** CSV file (inventory.csv)
 
 ## MVP
 
@@ -18,13 +18,14 @@ Everyone has a fridge at home, but people often forget what food they have and w
 - Store expiration dates
 - Display items in the fridge
 - Show which foods are expiring soon or are expired
+- Save and load inventory using CSV file storage
 
 ## Roadmap 
 
 - [ ] Barcode scanner to enter in food data
 - [ ] Meal Planning
 - [ ] Recipe recommendations based on foods available
-- [ ] Notifications before food expires
+- [X] Notifications before food expires
 
 ## Author
 
