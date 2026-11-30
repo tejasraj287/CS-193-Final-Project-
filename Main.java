@@ -37,6 +37,46 @@ void loadInventory(ArrayList<FoodItem> inventory) {
     }
 }
 
+//Automatically lets the user know if there are any expired or expriring soon food items.
+void checkNotifications(ArrayList<FoodItem> inventory) {
+    IO.println();
+    IO.println("EXPIRATION NOTIFICATIONS:");
+    IO.println();
+
+    if (inventory.isEmpty()) {
+        IO.println("Your fridge is empty.");
+        return;
+    }
+    
+    LocalDate today = LocalDate.now();
+    boolean alerts = false;
+    int alertCount = 0;
+
+    for (FoodItem item : inventory) {
+        int days = (int) ChronoUnit.DAYS.between(today, item.getExpiryDate());
+        if (days < 0) {
+            IO.println("WARNING: " + item.getName() + " has expired (" + Math.abs(days) + " days ago).");
+            alerts = true;
+            alertCount++;
+        } else if (days == 0) {
+            IO.println("WARNING: " + item.getName() + " expires today.");
+            alerts = true;
+            alertCount++;
+        } else if (days <= 3) {
+            IO.println("REMINDER: " + item.getName() + " expires in " + days + " days.");
+            alerts = true;
+            alertCount++;
+        }
+    }
+
+    if (!alerts) {
+        IO.println("No items are expiring soon.");
+    } else {
+        IO.println();
+        IO.println("You have " + alertCount + " food items requiring attention.");
+    }
+    IO.println();
+}
 
 void main() {
     String owner = IO.readln("Please enter your name: ").trim();
@@ -52,6 +92,7 @@ void main() {
     String choice = "";
     var inventory = new ArrayList<FoodItem>();
     loadInventory(inventory);
+    checkNotifications(inventory);
 
     //Keeps displaying the menu until the user exits the program.
     while (!choice.equals("6")) {
