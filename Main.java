@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeParseException;
 
+//Saves the current inventory to a csv file to store data.
 void saveInventory(ArrayList<FoodItem> inventory) {
     try (PrintWriter pw = new PrintWriter("inventory.csv")) {
         for (FoodItem item : inventory) {
@@ -17,10 +18,13 @@ void saveInventory(ArrayList<FoodItem> inventory) {
     }
 }
 
+//Loads the previously stored inventory from csv file when program starts.
 void loadInventory(ArrayList<FoodItem> inventory) {
     try (BufferedReader br = new BufferedReader(new FileReader("inventory.csv"))) {
         String line;
         while ((line = br.readLine()) != null) {
+    
+            //Separates each csv row into name, expiry date and quantity for each item.
             String[] parts = line.split(",");
             String name = parts[0];
             LocalDate expiryDate = LocalDate.parse(parts[1]);
@@ -33,24 +37,39 @@ void loadInventory(ArrayList<FoodItem> inventory) {
     }
 }
 
+
 void main() {
+    String owner = IO.readln("Please enter your name: ").trim();
+    if (owner.equals("")) {
+        owner = "User";
+    }
+
+    IO.println();
+    IO.println("Welcome to " + owner + "'s Fridge Tracker!");
+    IO.println("What would you like to do today?");
+    IO.println();
+    
     String choice = "";
     var inventory = new ArrayList<FoodItem>();
     loadInventory(inventory);
 
+    //Keeps displaying the menu until the user exits the program.
     while (!choice.equals("6")) {
-        IO.println("My Fridge Tracker");
+        //IO.println("My Fridge Tracker");
         IO.println("1. Add a Food Item");
         IO.println("2. View Inventory");
         IO.println("3. Edit Food Item");
         IO.println("4. Remove Food Item");
         IO.println("5. Check Expiry");
         IO.println("6. Exit");
+        IO.println();
         IO.println("Enter your choice:");
         choice = IO.readln();
 
         switch (choice) {
+            //Adds a new food item to inventory after checking input.
             case "1" -> {
+                IO.println();
                 String name = IO.readln("Enter the name of food item: ").trim();
                 
                 if (name.equals("")) {
@@ -75,26 +94,36 @@ void main() {
                     }
                 }
             }
+
+            //Displays the inventory as a numbered list of items.
             case "2" -> {
+                IO.println();
                 if (inventory.isEmpty()) {
-                    IO.println("Inventory is empty.");
+                    IO.println("Your fridge is empty.");
                 } else {
+                    IO.println("Your fridge inventory:");
                     for (int i = 0; i < inventory.size(); i++) {
                         FoodItem item = inventory.get(i);
                         IO.println((i + 1) + ". Name: " + item.getName() + ", Expiry Date: " + item.getExpiryDate() + ", Quantity: " + item.getQuantity());
                     }
                 }
             }
+
+            //User can edit food items in the inventory.
             case "3" -> {
+                IO.println();
                 if (inventory.isEmpty()) {
-                    IO.println("Inventory is empty.");
+                    IO.println("Your fridge is empty.");
                 } else {
+                    IO.println("Your fridge inventory:");
                     for (int i = 0; i < inventory.size(); i++) {
                         FoodItem item = inventory.get(i);
                         IO.println((i + 1) + ". Name: " + item.getName() + ", Expiry Date: " + item.getExpiryDate() + ", Quantity: " + item.getQuantity());
                     }
                     try {
                         int number = Integer.parseInt(IO.readln("Enter which food item's number you want to edit: "));
+                        
+                        //Inventory starts with 1 so we subtract 1 to get the correct index in the list.
                         int index = number - 1;
 
                         if (index >= 0 && index < inventory.size()) {
@@ -110,6 +139,7 @@ void main() {
                                     if (newQuantity <= 0) {
                                         IO.println("Quantity must be greater than 0.");
                                     } else {
+                                        //Updates the food item with new values once inputs are checked.
                                         newItem.setName(newName);
                                         newItem.setExpiryDate(newExpiry);
                                         newItem.setQuantity(newQuantity);
@@ -130,10 +160,14 @@ void main() {
                     }
                 }
             }
+
+            //User can remove food items from the inventory.
             case "4" -> {
+                IO.println();
                 if (inventory.isEmpty()) {
-                    IO.println("Inventory is empty.");
+                    IO.println("Your fridge is empty.");
                 } else {
+                    IO.println("Your fridge inventory:");
                     for (int i = 0; i < inventory.size(); i++) {
                         FoodItem item = inventory.get(i);
                         IO.println((i + 1) + ". Name: " + item.getName() + ", Expiry Date: " + item.getExpiryDate() + ", Quantity: " + item.getQuantity());
@@ -154,12 +188,18 @@ void main() {
                     }
                 }
             }
+
+            //Shows user which items are expired, expiring soon or fresh based on todays date.
             case "5" -> {
+                IO.println();
                 if (inventory.isEmpty()) {
-                    IO.println("Inventory is empty.");
+                    IO.println("Your fridge is empty.");
                 } else {
                     LocalDate today = LocalDate.now();
+                    IO.println("Expiry Status:");
                     for (FoodItem item : inventory) {
+
+                        //Calculates the number of days between today and expiry date.
                         int days = (int) ChronoUnit.DAYS.between(today, item.getExpiryDate());
                         if (days < 0) {
                             IO.println(item.getName() + " - Expired (" + Math.abs(days) + " days ago)");
@@ -172,10 +212,12 @@ void main() {
                 }
             }
             case "6" -> {
-                IO.println("Exiting program");
+                IO.println();
+                IO.println("Thank you for using " + owner + "'s Fridge Tracker!");
+                IO.println("Goodbye!");
             }
             default -> {
-                IO.println("Invalid choice. Pick a number between 1 and 6.");
+                IO.println("Invalid choice. Please pick a number between 1 and 6.");
             }
         }
         IO.println();
