@@ -6,7 +6,7 @@ Food Inventory Tracker is a Java-based application that is designed to help user
 
 Everyone has a fridge at home, but people often forget what food they have and when it's going to expire. This results in food and money waste. Keeping track of your groceries can be tedious since different items have many different expiration dates. This application solves that problem by allowing users to access a digital inventory of their food, track expiration dates and get reminders of upcoming expiring food items. It also saves inventory information so the user can access records even after restarting the program.
 
-## How it works
+## How It Works
 
 Food Inventory Tracker allows users to manage the food items in their fridge through a simple Java application with a menu.
 
@@ -23,20 +23,29 @@ Users can interact with the application through a menu that allows them to:
 Whenever inventory information is modified, the application saves the updated data to inventory.csv so that it is available the next time the program runs.
 
 **System Architecture Design**
+
 The following diagram illustrates the overall workflow of the application, including inventory loading, automatic expiration notifications, user interactions, and CSV data storage.
-![Food Inventory Tracker System Flowchart](docs/Food Inventory Tracker Flowchart.drawio.png)
+![Food Inventory Tracker System Flowchart](docs/Food-Inventory-Tracker-Flowchart.drawio.png)
 
 ## Tech Stack
 
 - **Language:** Java
 - **Libraries:** ArrayList, LocalDate, ChronoUnit, PrintWriter, BufferedReader, FileReader, IOException
 - **Data Storage:** CSV file (inventory.csv)
+- **Development:** Git, GitHub, JDK 25
+- **User Interface:** Command-line Interface (CLI)
 
 ## Installation and Setup
 
-Before running the application please install:
+Before running the application, please install:
 - Java Development Kit (JDK) 25
 - Git.
+
+Check java installation
+```bash
+java -version
+javac -version
+```
 
 **Step 1: Clone the Repository**
   open terminal and execute
@@ -54,6 +63,7 @@ cd CS-193-Final-Project-
 ```bash
 javac --enable-preview --release 25 Main.java FoodItem.java
 ```
+Make sure the number here is the same version of JDK (25+) you have.
 
 **Step 4: Run the Application**
 ```bash
@@ -62,7 +72,7 @@ java --enable-preview Main
   The application will start in terminal and ask for users name.
   The application automatically creates and updates inventory.csv file to store food inventory information. Run the application from the project directory so the file is saved in the right location.
 
-## Sample Input and Output
+## Sample Input and Output (Ran 11/29/2026)
 **Sample Input**
 ```text
 Please enter your name: Tejas
@@ -124,6 +134,11 @@ You have 1 food items requiring attention.
 - [ ] Meal Planning
 - [ ] Recipe recommendations based on foods available
 - [x] Notifications before food expires
+
+## Video Demo
+
+Watch the project walkthrough here:
+[Food Inventory Tracker Demo](https://youtu.be/LxB23wj5Y7Q)
 
 ## Author
 
