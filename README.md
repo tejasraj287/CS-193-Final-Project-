@@ -25,7 +25,8 @@ Whenever inventory information is modified, the application saves the updated da
 **System Architecture Design**
 
 The following diagram illustrates the overall workflow of the application, including inventory loading, automatic expiration notifications, user interactions, and CSV data storage.
-![Food Inventory Tracker System Flowchart](docs/Food Inventory Tracker Flowchart.drawio.png)
+
+![Food Inventory Tracker System Flowchart](docs/Food%20Inventory%20Tracker%20Flowchart.drawio.png)
 
 ## Tech Stack
 
